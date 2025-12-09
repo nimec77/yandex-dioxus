@@ -1,0 +1,20 @@
+[package]
+name = "yandex-dioxus"
+version = "0.1.0"
+authors = ["Dmitry Seloustev <d.seloustev@adguard.com>"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+anyhow = "1.0.100"
+dioxus = { version = "0.7.1", features = [] }
+reqwest = { version = "0.12.25", features = ["json"] }
+serde = { version = "1.0.228", features = ["derive"] }
+tokio = { version = "1.48.0", features = ["macros", "rt-multi-thread", "io-util", "io-std"] }
+
+[features]
+default = ["desktop"]
+web = ["dioxus/web"]
+desktop = ["dioxus/desktop"]
+mobile = ["dioxus/mobile"]
