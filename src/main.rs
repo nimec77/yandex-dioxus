@@ -25,6 +25,9 @@ fn App() -> Element {
 
 #[component]
 pub fn Search() -> Element {
+    let mut selected_sort = use_signal(|| Sort::Relevance);
+    let mut search_string = use_signal(|| String::new());
+
     const SORTS: [Sort; 6] = [
         Sort::Alphabetic,
         Sort::Relevance,
@@ -34,10 +37,29 @@ pub fn Search() -> Element {
         Sort::NewlyAdded,
     ];
 
-    let mut selected_sort = use_signal(|| Sort::Relevance);
-
     let sort_data = *selected_sort.read();
+    let search_data = search_string.read().clone();
+    let search_query = search_data.clone();
 
+    let mut crates = use_resource(move || top_ten_crates(Some(search_query.clone()), sort_data));
+
+    let crates_list: Element = match &*crates.read() {
+        Some(Ok(crates)) => {
+            rsx! {
+            }
+        }
+        Some(Err(e)) => {
+            rsx! {
+                p { "Error: {e}" }
+            }
+        }
+        None => {
+            rsx! {
+                p { "Loading..." }
+            }
+        }
+    };
+    
     rsx! {
         h1 { "Top 10 crates"}
 
@@ -59,6 +81,14 @@ pub fn Search() -> Element {
                      }
                 }
             }
+        }
+
+        button {
+            
+            onclick: move |_| {
+                selected_sort.set(Sort::Relevance);
+            },
+            "Search"
         }
     }
 }
